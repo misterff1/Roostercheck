@@ -10,6 +10,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const tomorrowDivider = document.getElementById('tomorrow-divider');
     const timerText = document.getElementById('timer-text');
     const timerProgress = document.querySelector('.timer-progress');
+    const headerClock = document.getElementById('header-clock');
 
     const pinDigits = document.querySelectorAll('.pin-digit');
     const maxPinLength = pinDigits.length || 6;
@@ -28,6 +29,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     let logoutTimer = null;
     let countdownInterval = null;
+    let clockInterval = null;
     
     let currentPin = '';
     let loginTimeout = null;
@@ -134,8 +136,28 @@ document.addEventListener('DOMContentLoaded', () => {
     function logout() {
         clearTimeout(logoutTimer);
         clearInterval(countdownInterval);
+        stopClock();
         resetLoginScreen();
         showScreen('login');
+    }
+
+    function updateClock() {
+        if (!headerClock) return;
+        const now = new Date();
+        const hours = String(now.getHours()).padStart(2, '0');
+        const minutes = String(now.getMinutes()).padStart(2, '0');
+        headerClock.textContent = `${hours}:${minutes}`;
+    }
+
+    function startClock() {
+        stopClock();
+        updateClock();
+        clockInterval = setInterval(updateClock, 1000);
+    }
+
+    function stopClock() {
+        clearInterval(clockInterval);
+        clockInterval = null;
     }
 
     function startLogoutSequence() {
@@ -155,19 +177,23 @@ document.addEventListener('DOMContentLoaded', () => {
         }, 1000);
     }
 
+    const TIMER_CIRCUMFERENCE = 81.68;
+
     function updateTimerUI(seconds) {
         timerText.textContent = seconds;
-        const offset = 113.1 - (seconds / LOGOUT_TIME) * 113.1;
+        const offset = TIMER_CIRCUMFERENCE - (seconds / LOGOUT_TIME) * TIMER_CIRCUMFERENCE;
         timerProgress.style.strokeDashoffset = offset;
     }
 
     function showScreen(screen) {
         if (screen === 'login') {
+            stopClock();
             loginScreen.classList.remove('hidden');
             scheduleScreen.classList.add('hidden');
         } else {
             loginScreen.classList.add('hidden');
             scheduleScreen.classList.remove('hidden');
+            startClock();
         }
     }
 

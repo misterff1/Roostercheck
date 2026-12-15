@@ -72,14 +72,17 @@ $logoutTimeout = get_valid_timeout($config['logout_timeout'] ?? null, 20);
                 <div class="student-info">
                     <span id="display-student"></span>
                 </div>
-                <div class="timer-container">
-                    <svg class="timer-svg" viewBox="0 0 40 40">
-                        <circle class="timer-bg" cx="20" cy="20" r="18"></circle>
-                        <circle class="timer-progress" cx="20" cy="20" r="18"></circle>
-                    </svg>
-                    <span id="timer-text"><?php echo $logoutTimeout; ?></span>
-                </div>
-                <button id="logout-btn">Uitloggen</button>
+                <span id="header-clock" class="header-clock"></span>
+                <button id="logout-btn">
+                    <span>Uitloggen</span>
+                    <span class="timer-container">
+                        <svg class="timer-svg" viewBox="0 0 32 32">
+                            <circle class="timer-bg" cx="16" cy="16" r="13"></circle>
+                            <circle class="timer-progress" cx="16" cy="16" r="13"></circle>
+                        </svg>
+                        <span id="timer-text"><?php echo $logoutTimeout; ?></span>
+                    </span>
+                </button>
             </div>
 
             <div id="message-container" class="message-banner hidden"></div>

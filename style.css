@@ -222,38 +222,68 @@ padding-top: 100px;
     font-size: 1.2rem;
 }
 
-#logout-btn {
-    background: #fafafa;
-    color: var(--text);
-    padding: 0.7rem 1rem;
-    font-size: 0.9rem;
-    width: auto;
-}
-
-.timer-container {
+.header-clock {
     position: absolute;
     left: 50%;
     transform: translateX(-50%);
-    width: 44px;
-    height: 44px;
+    font-weight: 700;
+    font-size: 1.35rem;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.03em;
+}
+
+#logout-btn {
+    background: #fafafa;
+    color: var(--text);
+    padding: 0.45rem 0.55rem 0.45rem 1rem;
+    font-size: 0.9rem;
+    width: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    white-space: nowrap;
+}
+
+@media (hover: hover) {
+    #logout-btn:hover {
+        background: #f1f5f9;
+        transform: translateY(-1px);
+    }
+}
+
+#logout-btn:active {
+    background: #e2e8f0;
+    transform: translateY(1px);
+}
+
+.timer-container {
+    position: relative;
+    width: 30px;
+    height: 30px;
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
 }
 
 .timer-svg {
+    width: 30px;
+    height: 30px;
     transform: rotate(-90deg);
 }
 
 .timer-bg {
     fill: none;
-    stroke: rgba(255, 255, 255, 0.3);
-    stroke-width: 4;
+    stroke: rgba(217, 11, 71, 0.2);
+    stroke-width: 3;
 }
 
 .timer-progress {
     fill: none;
-    stroke: white;
-    stroke-width: 4;
+    stroke: var(--primary);
+    stroke-width: 3;
     stroke-linecap: round;
-    stroke-dasharray: 113.1;
+    stroke-dasharray: 81.68;
     stroke-dashoffset: 0;
     transition: stroke-dashoffset 1s linear;
 }
@@ -263,8 +293,10 @@ padding-top: 100px;
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
-    font-size: 0.8rem;
-    font-weight: bold;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--primary);
+    font-variant-numeric: tabular-nums;
 }
 
 .message-banner {
